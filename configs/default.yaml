@@ -1,0 +1,103 @@
+# Table I, in SI units. This is a reference for the constants in src/.
+# Changing this file does not override the compiled kernels.
+
+sensor:
+  # The 64-beam path applies the Velodyne HDL-64E elevation offset internally.
+  kitti: {beams: 64, hz: 10, height_m: 1.74, elevation_offset_deg: 0.205}
+  nuscenes: {beams: 32, hz: 20, height_m: 1.84}
+  nu: 5
+  chi2_2_95: 5.9915
+
+road_fit:
+  # Two coefficients denote intercept + slope * horizontal range.
+  g_0: 0.19
+  g_1: 0.015
+  height_band: [0.4, 0.13]
+  fallback_m: 0.42
+  blend_band: [0.21, 0.009]
+  blend_weights: [0.75, 0.25]
+  margin: [0.19, 0.0018]
+
+odometry:
+  alpha_max: 0.97
+  sigma_p_squared: 0.003
+  sigma_tau_over_tau: 0.125
+  lambda_o: 1.0e-5
+  sigma_e0_squared: 0.0004
+  initial_ego_cov_diagonal: 1.0e-8
+  # RMS of up to 30 accepted steps, ||dt|| + 160 sin(angle / 2).
+  gate: {history: 30, min_step_m: 0.05, initial_m: 0.22, rotational_scale_m: 160}
+
+dynamic_segmentation:
+  sigma_b_squared: 0.0225
+  delta_0: 0.35
+  kappa_rho: 0.012
+  kappa_z: 1.5
+  V_min: 3
+  gamma_u: 0.22
+  eta_1: 0.23
+  eta_2: 0.09
+  V_F: 2
+  kitti: {lags: [2, 5, 10], vertical_scale: 130}
+  nuscenes: {lags: [3, 8, 16], vertical_scale: 58}
+
+hi_rba:
+  delta_b: 0.2
+  B_max: 16
+  epsilon_h: 1.0e-8
+  epsilon_l: 0.002
+  n_min: 8
+  n_ref: 24
+  sigma_r_squared: 0.009
+  lambda_t: 0.001
+  lambda_psi: 4
+  lambda_c: 0.01
+  sigma_r0_squared: 0.0004
+
+# Four-state CV vs two modes on development data (m/s):
+# nuScenes-mini 0.4638 vs 0.5474, KITTI Tracking 0.4453 vs 0.4382.
+cv_vbstkf:
+  q_p: 0.014
+  # Tested 0.28, 0.45, 0.60 and 0.80. The first missed the coverage
+  # and KITTI rank checks. We kept the smallest passing value.
+  q_v: 0.45
+  n_0: 10
+  sigma_v0: 0.022
+  c_d: 0.06
+  c_r: 0.06
+  c_E: 0.06
+  sigma_c0: 0.12
+  d_z: 4
+  J_v: 4
+  rho_s: 0.9
+  s_min: 0.55
+  s_max: 4
+  min_hits_to_report: 5
+
+# Eq. (20) is applied to a copy of the velocity covariance after filtering.
+# Both the 64-beam 10 Hz and 32-beam 20 Hz runs use these same coefficients.
+physical_scales:
+  T_0: 0.05  # 20 Hz
+  T_g: 0.1   # 10 Hz
+  T_f: 0.04  # 25 Hz
+  l_0: 12
+  v_0: 12
+  d_0: 3
+  b_u: 0.5
+
+read_only_envelope:
+  a_0: 0.72
+  a_1: 0.28
+  b_0: 0.005
+  b_1: 0.018
+  b_g: 0.032
+  p_g: 4
+  b_h: 5
+  k_h: 0.48
+  k_0: 0.60
+  k_1: 0.075
+  k_2: 0.8
+  k_3: 1.2
+  k_l: 0.011
+  k_v: 0.015
+  k_vr: 0.027
