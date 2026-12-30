@@ -91,14 +91,13 @@ Table IX reports 12.95 ms/scan (77.2 Hz) on 500 KITTI Tracking scans and 4.96 ms
 
 ## Citation
 
-Placeholder pending publication. Replace the author field with the final author list.
 
 ```bibtex
-@unpublished{jdlovm2026,
+@unpublished{jdlovm2027,
   author = {{Author(s)}},
   title  = {{JDLO-VM}: Joint Dynamic-Aware {LiDAR} Odometry and Robust Velocity Measurement},
   note   = {Submitted to IEEE Transactions on Automation Science and Engineering},
-  year   = {2026}
+  year   = {2027}
 }
 ```
 
